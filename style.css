@@ -7,8 +7,34 @@ body{background:#fff;font-family:Georgia,serif}
 .nav:hover{opacity:.5}
 section{padding:5rem 0;text-align:center}
 section img{display:block;margin:0 auto;height:80vh;width:auto;max-width:92vw;box-shadow:0 20px 60px rgba(0,0,0,.12);cursor:zoom-in}
-.grid{padding:8rem 6vw 6rem;column-count:3;column-gap:2rem}
-.grid img{width:100%;display:block;margin-bottom:2rem;break-inside:avoid;box-shadow:0 10px 30px rgba(0,0,0,.1);cursor:zoom-in}
+.grid {
+  padding: 8rem 6vw 6rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+
+.grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  box-shadow: 0 10px 30px rgba(0,0,0,.1);
+  cursor: zoom-in;
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
 .lightbox{position:fixed;inset:0;background:rgba(255,255,255,.96);display:none;align-items:center;justify-content:center;z-index:5000}
 .lightbox.active{display:flex}
 .lightbox img{max-width:92vw;max-height:92vh;box-shadow:0 20px 60px rgba(0,0,0,.2)}
