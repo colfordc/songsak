@@ -1,4 +1,8 @@
 
+/* =================================
+   GENERAL
+================================= */
+
 * {
   margin: 0;
   padding: 0;
@@ -14,7 +18,11 @@ body {
   font-family: Georgia, serif;
 }
 
-/* Signature and navigation */
+
+/* =================================
+   SIGNATURE
+================================= */
+
 .site-title {
   position: fixed;
   top: 24px;
@@ -26,17 +34,27 @@ body {
 }
 
 .site-title img {
+  display: block;
   height: 40px;
+  width: auto;
 }
+
+
+/* =================================
+   NAVIGATION
+================================= */
 
 .nav {
   position: fixed;
   top: 24px;
   right: 24px;
   z-index: 1000;
+
   display: flex;
+  flex-direction: row;
+  align-items: center;
   gap: 24px;
-  font-family: Georgia, serif;
+
   font-size: 0.85rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -45,6 +63,7 @@ body {
 .nav a {
   color: #999;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .nav a.active {
@@ -55,7 +74,11 @@ body {
   color: #000;
 }
 
-/* Large paintings page */
+
+/* =================================
+   LARGE PAINTINGS
+================================= */
+
 section {
   padding: 5rem 0;
   text-align: center;
@@ -64,66 +87,72 @@ section {
 section img {
   display: block;
   margin: 0 auto;
-  height: 80vh;
+
   width: auto;
+  height: 80vh;
   max-width: 92vw;
-  box-shadow: 0 20px 60px rgba(0,0,0,.12);
+
+  object-fit: contain;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
   cursor: zoom-in;
 }
 
-/* Small paintings: masonry-style columns */
+
+/* =================================
+   SMALL PAINTINGS GRID
+================================= */
+
 .grid {
   padding: 8rem 6vw 6rem;
-  column-count: 3;
-  column-gap: 2rem;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+
+  align-items: start;
 }
 
 .grid img {
   display: block;
+
   width: 100%;
   height: auto;
-  margin: 0 0 2rem;
-  break-inside: avoid;
-  page-break-inside: avoid;
-  box-shadow: 0 10px 30px rgba(0,0,0,.1);
+
+  margin: 0;
+
+  object-fit: contain;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   cursor: zoom-in;
 }
 
-/* Tablet */
+
+/* =================================
+   TABLET
+================================= */
+
 @media (max-width: 1000px) {
   .grid {
-    column-count: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* Phone */
-@media (max-width: 600px) {
-  .grid {
-    column-count: 1;
-    padding: 6rem 6vw 3rem;
-  }
 
-  section {
-    padding: 3rem 0;
-  }
+/* =================================
+   LIGHTBOX
+================================= */
 
-  section img {
-    height: 70vh;
-  }
-
-  .site-title img {
-    height: 32px;
-  }
-}
-
-/* Lightbox */
 .lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(255,255,255,.96);
+
+  background: rgba(255, 255, 255, 0.96);
+
   display: none;
   align-items: center;
   justify-content: center;
+
   z-index: 5000;
 }
 
@@ -134,29 +163,36 @@ section img {
 .lightbox img {
   position: relative;
   z-index: 1;
+
   width: auto;
   height: auto;
+
   max-width: 92vw;
   max-height: 90vh;
+
   object-fit: contain;
-  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
 }
 
 .lightbox-arrow {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
+
   background: none;
   border: none;
+
   color: #333;
   font-size: 2.5rem;
   cursor: pointer;
   padding: 20px;
+
   z-index: 10;
 }
 
 .lightbox-arrow:hover {
-  opacity: .5;
+  opacity: 0.5;
 }
 
 .lightbox-arrow.prev {
@@ -167,7 +203,71 @@ section img {
   right: 15px;
 }
 
+
+/* =================================
+   MOBILE
+================================= */
+
 @media (max-width: 600px) {
+
+  /* Signature */
+  .site-title {
+    top: 20px;
+    left: 16px;
+  }
+
+  .site-title img {
+    height: 32px;
+    width: auto;
+  }
+
+  /* Navigation: stack links vertically */
+  .nav {
+    top: 16px;
+    right: 16px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+  }
+
+  /* Large paintings: preserve original proportions */
+  section {
+    padding: 8rem 0 3rem;
+  }
+
+  section img {
+    width: auto;
+    height: auto;
+
+    max-width: 90vw;
+    max-height: 70vh;
+
+    object-fit: contain;
+  }
+
+  /* Small paintings: one column */
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+
+    padding: 9rem 6vw 3rem;
+  }
+
+  .grid img {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+
+    object-fit: contain;
+  }
+
+  /* Lightbox arrows */
   .lightbox-arrow {
     font-size: 1.8rem;
     padding: 10px;
@@ -181,17 +281,8 @@ section img {
     right: 0;
   }
 
-  @media (max-width: 600px) {
-  .nav {
-    top: 16px;
-    right: 16px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 8px;
-    font-size: 0.65rem;
-    letter-spacing: 0.05em;
+  .lightbox img {
+    max-width: 88vw;
+    max-height: 85vh;
   }
-}
-
 }
