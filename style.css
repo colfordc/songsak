@@ -171,17 +171,4 @@ section img {
     right: 0;
   }
 
-.artist-credit {
-  position: fixed;
-  top: 70px;
-  left: 24px;
-  z-index: 1000;
-  margin: 0;
-  padding: 0;
-  font-family: Georgia, serif;
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: #555;
-  line-height: 1.4;
-}
 }
