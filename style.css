@@ -34,15 +34,25 @@ body {
   top: 24px;
   right: 24px;
   z-index: 1000;
-  text-decoration: none;
-  color: #222;
-  font-size: .85rem;
-  letter-spacing: .15em;
+  display: flex;
+  gap: 24px;
+  font-family: Georgia, serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 
-.nav:hover {
-  opacity: .5;
+.nav a {
+  color: #999;
+  text-decoration: none;
+}
+
+.nav a.active {
+  color: #000;
+}
+
+.nav a:hover {
+  color: #000;
 }
 
 /* Large paintings page */
