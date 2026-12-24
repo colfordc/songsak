@@ -6,29 +6,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Songsak</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/png" href="images/favicon.png">
 </head>
 
 <body>
 
-  <header class="site-title">
+  <!-- Clickable signature -->
+  <a class="site-title" href="index.html">
     <img src="images/signature.png" alt="Songsak">
-  </header>
+  </a>
 
+  <!-- Navigation -->
   <a class="nav" href="small.html">Small Paintings</a>
 
+  <!-- Large paintings gallery -->
   <div id="gallery"></div>
 
+  <!-- Enlarged image viewer -->
   <div class="lightbox" id="lightbox">
-  <button class="lightbox-arrow prev" aria-label="Previous painting">&#10094;</button>
-  <img src="" alt="Enlarged painting">
-  <button class="lightbox-arrow next" aria-label="Next painting">&#10095;</button>
-</div>
+    <button class="lightbox-arrow prev" aria-label="Previous painting">&#10094;</button>
+    <img src="" alt="Enlarged painting">
+    <button class="lightbox-arrow next" aria-label="Next painting">&#10095;</button>
+  </div>
 
   <script>
-    // List of paintings
     const paintings = [
-      "Songsak-abex.jpg",
+		"Songsak-abex.jpg",
 		"Songsak-abstractforest.jpg",
 		"Songsak-autumn.jpg",
 		"Songsak-bigorangesky.jpg",
@@ -88,21 +91,26 @@
 		"Songsak-woodpecker.jpg"
     ];
 
-    // Shuffle the paintings into a random order
+    // Randomize the order
     for (let i = paintings.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [paintings[i], paintings[j]] = [paintings[j], paintings[i]];
     }
 
-    // Display the paintings in their new order
+    // Display paintings
     const gallery = document.getElementById("gallery");
 
-    paintings.forEach(filename => {
+    paintings.forEach((filename, index) => {
       const section = document.createElement("section");
       const img = document.createElement("img");
 
       img.src = "images/" + filename;
       img.alt = "Painting";
+
+      // Load the first image immediately; lazy-load the rest
+      img.loading = index === 0 ? "eager" : "lazy";
+      img.fetchPriority = index === 0 ? "high" : "auto";
+      img.decoding = "async";
 
       section.appendChild(img);
       gallery.appendChild(section);
