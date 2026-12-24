@@ -181,4 +181,17 @@ section img {
     right: 0;
   }
 
+  @media (max-width: 600px) {
+  .nav {
+    top: 16px;
+    right: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+  }
+}
+
 }
