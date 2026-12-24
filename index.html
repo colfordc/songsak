@@ -1,24 +1,114 @@
-<!DOCTYPE html><html>
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width,initial-scale=1">
-	<title>Songsak</title>
-	<link rel="stylesheet" href="style.css">
-	<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Songsak</title>
+  <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" href="favicon.png">
 </head>
-	<body>
-<header class="site-title"><img src="images/signature.png" alt=""></header>
-<a class="nav" href="small.html">Small Paintings</a>
-<section><img src="images/Songsak-small-01.jpg" alt=""></section>
-<section><img src="images/Songsak-small-02.jpg" alt=""></section>
-<section><img src="images/Songsak-small-03.jpg" alt=""></section>
-<section><img src="images/Songsak-small-04.jpg" alt=""></section>
-<section><img src="images/Songsak-small-05.jpg" alt=""></section>
-<section><img src="images/Songsak-small-06.jpg" alt=""></section>
-<section><img src="images/Songsak-small-07.jpg" alt=""></section>
-<section><img src="images/Songsak-small-08.jpg" alt=""></section>
-<section><img src="images/Songsak-small-09.jpg" alt=""></section>
-<section><img src="images/Songsak-small-10.jpg" alt=""></section>
-<div class="lightbox" id="lightbox"><img src="" alt=""></div>
-<script src="script.js"></script></body></html>
+
+<body>
+
+  <header class="site-title">
+    <img src="images/signature.png" alt="Songsak">
+  </header>
+
+  <a class="nav" href="small.html">Small Paintings</a>
+
+  <div id="gallery"></div>
+
+  <div class="lightbox" id="lightbox">
+    <img src="" alt="">
+  </div>
+
+  <script>
+    // List of paintings
+    const paintings = [
+      "Songsak-abex.jpg",
+		"Songsak-abstractforest.jpg",
+		"Songsak-autumn.jpg",
+		"Songsak-bigorangesky.jpg",
+		"Songsak-birchblueorange.jpg",
+		"Songsak-birchforestfall.jpg",
+		"Songsak-bluebirches.jpg",
+		"Songsak-bluegreenbirches.jpg",
+		"Songsak-bluewidesurrealist.jpg",
+		"Songsak-boyonbeach.jpg",
+		"Songsak-buddha.jpg",
+		"Songsak-butterfly.jpg",
+		"Songsak-crocuses.jpg",
+		"Songsak-cubistsunset.jpg",
+		"Songsak-dancingflowers.jpg",
+		"Songsak-darktrees.jpg",
+		"Songsak-desertsurrealist.jpg",
+		"Songsak-doublewide.jpg",
+		"Songsak-fallforest.jpg",
+		"Songsak-flowerbeds.jpg",
+		"Songsak-fluffylandscape.jpg",
+		"Songsak-guernica.jpg",
+		"Songsak-holyfamily.jpg",
+		"Songsak-horseandfence.jpg",
+		"Songsak-horses.jpg",
+		"Songsak-iceflows.jpg",
+		"Songsak-iceflowswide.jpg",
+		"Songsak-jester.jpg",
+		"Songsak-lady.jpg",
+		"Songsak-meadow.jpg",
+		"Songsak-mirror.jpg",
+		"Songsak-moonlitwater.jpg",
+		"Songsak-musicladies.jpg",
+		"Songsak-nakedlady.jpg",
+		"Songsak-orangebirches.jpg",
+		"Songsak-organicsurrealist.jpg",
+		"Songsak-pinkclouds.jpg",
+		"Songsak-pinktree.jpg",
+		"Songsak-purpleboats.jpg",
+		"Songsak-purplewindow.jpg",
+		"Songsak-redforest.jpg",
+		"Songsak-redsurrealist.jpg",
+		"Songsak-riverearlywinter.jpg",
+		"Songsak-rooster.jpg",
+		"Songsak-ship.jpg",
+		"Songsak-skeleton.jpg",
+		"Songsak-snowytrees.jpg",
+		"Songsak-squarelandscape.jpg",
+		"Songsak-squaretrees.jpg",
+		"Songsak-sunsetblack.jpg",
+		"Songsak-surrealist-bluecouple.jpg",
+		"Songsak-surrealist-long.jpg",
+		"Songsak-surrealistbouquet.jpg",
+		"Songsak-surrealistmaroon.jpg",
+		"Songsak-swirlingsunset.jpg",
+		"Songsak-threeladies.jpg",
+		"Songsak-tigerlilies.jpg",
+		"Songsak-vietnam.jpg",
+		"Songsak-woodpecker.jpg"
+    ];
+
+    // Shuffle the paintings into a random order
+    for (let i = paintings.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [paintings[i], paintings[j]] = [paintings[j], paintings[i]];
+    }
+
+    // Display the paintings in their new order
+    const gallery = document.getElementById("gallery");
+
+    paintings.forEach(filename => {
+      const section = document.createElement("section");
+      const img = document.createElement("img");
+
+      img.src = "images/" + filename;
+      img.alt = "Painting";
+
+      section.appendChild(img);
+      gallery.appendChild(section);
+    });
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
