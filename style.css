@@ -14,3 +14,48 @@ section img{display:block;margin:0 auto;height:80vh;width:auto;max-width:92vw;bo
 .lightbox img{max-width:92vw;max-height:92vh;box-shadow:0 20px 60px rgba(0,0,0,.2)}
 @media(max-width:1000px){.grid{column-count:2}}
 @media(max-width:600px){.grid{column-count:1}section{padding:3rem 0}section img{height:70vh}.site-title img{height:32px}}
+
+.lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #333;
+  font-size: 2.5rem;
+  cursor: pointer;
+  padding: 20px;
+  z-index: 10;
+}
+
+.lightbox-arrow:hover {
+  opacity: 0.5;
+}
+
+.lightbox-arrow.prev {
+  left: 15px;
+}
+
+.lightbox-arrow.next {
+  right: 15px;
+}
+
+.lightbox img {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 600px) {
+  .lightbox-arrow {
+    font-size: 1.8rem;
+    padding: 10px;
+  }
+
+  .lightbox-arrow.prev {
+    left: 0;
+  }
+
+  .lightbox-arrow.next {
+    right: 0;
+  }
+}
