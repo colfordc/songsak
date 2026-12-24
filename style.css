@@ -59,3 +59,34 @@ section img{display:block;margin:0 auto;height:80vh;width:auto;max-width:92vw;bo
     right: 0;
   }
 }
+
+
+/* Prevent paintings from stretching on phones */
+@media (max-width: 600px) {
+  #gallery img,
+  .grid img {
+    width: auto;
+    height: auto;
+    max-width: 92vw;
+    max-height: 75vh;
+    object-fit: contain;
+  }
+
+  #gallery section {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+/* Preserve proportions in enlarged view on all devices */
+.lightbox img {
+  width: auto;
+  height: auto;
+  max-width: 92vw;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
