@@ -90,3 +90,9 @@ section img{display:block;margin:0 auto;height:80vh;width:auto;max-width:92vw;bo
   object-fit: contain;
 }
 
+.site-title {
+  display: block;
+  text-decoration: none;
+  border: none;
+}
+
