@@ -1,45 +1,136 @@
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:#fff;font-family:Georgia,serif}
-.site-title{position:fixed;top:24px;left:24px;z-index:1000}
-.site-title img{height:40px}
-.nav{position:fixed;top:24px;right:24px;z-index:1000;text-decoration:none;color:#222;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase}
-.nav:hover{opacity:.5}
-section{padding:5rem 0;text-align:center}
-section img{display:block;margin:0 auto;height:80vh;width:auto;max-width:92vw;box-shadow:0 20px 60px rgba(0,0,0,.12);cursor:zoom-in}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff;
+  font-family: Georgia, serif;
+}
+
+/* Signature and navigation */
+.site-title {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  z-index: 1000;
+  display: block;
+  text-decoration: none;
+  border: none;
+}
+
+.site-title img {
+  height: 40px;
+}
+
+.nav {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1000;
+  text-decoration: none;
+  color: #222;
+  font-size: .85rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.nav:hover {
+  opacity: .5;
+}
+
+/* Large paintings page */
+section {
+  padding: 5rem 0;
+  text-align: center;
+}
+
+section img {
+  display: block;
+  margin: 0 auto;
+  height: 80vh;
+  width: auto;
+  max-width: 92vw;
+  box-shadow: 0 20px 60px rgba(0,0,0,.12);
+  cursor: zoom-in;
+}
+
+/* Small paintings: masonry-style columns */
 .grid {
   padding: 8rem 6vw 6rem;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
-  align-items: start;
+  column-count: 3;
+  column-gap: 2rem;
 }
 
 .grid img {
   display: block;
   width: 100%;
   height: auto;
-  margin: 0;
+  margin: 0 0 2rem;
+  break-inside: avoid;
+  page-break-inside: avoid;
   box-shadow: 0 10px 30px rgba(0,0,0,.1);
   cursor: zoom-in;
 }
 
+/* Tablet */
 @media (max-width: 1000px) {
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-count: 2;
   }
 }
 
+/* Phone */
 @media (max-width: 600px) {
   .grid {
-    grid-template-columns: 1fr;
+    column-count: 1;
+    padding: 6rem 6vw 3rem;
+  }
+
+  section {
+    padding: 3rem 0;
+  }
+
+  section img {
+    height: 70vh;
+  }
+
+  .site-title img {
+    height: 32px;
   }
 }
-.lightbox{position:fixed;inset:0;background:rgba(255,255,255,.96);display:none;align-items:center;justify-content:center;z-index:5000}
-.lightbox.active{display:flex}
-.lightbox img{max-width:92vw;max-height:92vh;box-shadow:0 20px 60px rgba(0,0,0,.2)}
-@media(max-width:1000px){.grid{column-count:2}}
-@media(max-width:600px){.grid{column-count:1}section{padding:3rem 0}section img{height:70vh}.site-title img{height:32px}}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,.96);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 5000;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  height: auto;
+  max-width: 92vw;
+  max-height: 90vh;
+  object-fit: contain;
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
 
 .lightbox-arrow {
   position: absolute;
@@ -55,7 +146,7 @@ section img{display:block;margin:0 auto;height:80vh;width:auto;max-width:92vw;bo
 }
 
 .lightbox-arrow:hover {
-  opacity: 0.5;
+  opacity: .5;
 }
 
 .lightbox-arrow.prev {
@@ -64,11 +155,6 @@ section img{display:block;margin:0 auto;height:80vh;width:auto;max-width:92vw;bo
 
 .lightbox-arrow.next {
   right: 15px;
-}
-
-.lightbox img {
-  position: relative;
-  z-index: 1;
 }
 
 @media (max-width: 600px) {
@@ -85,40 +171,3 @@ section img{display:block;margin:0 auto;height:80vh;width:auto;max-width:92vw;bo
     right: 0;
   }
 }
-
-
-/* Prevent paintings from stretching on phones */
-@media (max-width: 600px) {
-  #gallery img,
-  .grid img {
-    width: auto;
-    height: auto;
-    max-width: 92vw;
-    max-height: 75vh;
-    object-fit: contain;
-  }
-
-  #gallery section {
-    height: auto;
-    min-height: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-}
-
-/* Preserve proportions in enlarged view on all devices */
-.lightbox img {
-  width: auto;
-  height: auto;
-  max-width: 92vw;
-  max-height: 90vh;
-  object-fit: contain;
-}
-
-.site-title {
-  display: block;
-  text-decoration: none;
-  border: none;
-}
-
