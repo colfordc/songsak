@@ -11,18 +11,14 @@
 
 <body>
 
-  <!-- Clickable signature -->
   <a class="site-title" href="index.html">
     <img src="images/signature.png" alt="Songsak">
   </a>
 
-  <!-- Navigation -->
   <a class="nav" href="index.html">Large Paintings</a>
 
-  <!-- Small paintings grid -->
   <div class="grid" id="gallery"></div>
 
-  <!-- Enlarged image viewer -->
   <div class="lightbox" id="lightbox">
     <button class="lightbox-arrow prev" aria-label="Previous painting">&#10094;</button>
     <img src="" alt="Enlarged painting">
@@ -30,65 +26,59 @@
   </div>
 
   <script>
-    // Replace these with your actual filenames
+    // Fixed, randomized order of small paintings
     const paintings = [
-      "Songsak-autumnleaves.jpg",
-      "Songsak-birchesorange.jpg",
-      "Songsak-birchesyellowpurple.jpg",
-      "Songsak-birdbath.jpg",
-      "Songsak-bluemountains.jpg",
-      "Songsak-bluereflections.jpg",
-      "Songsak-bridge.jpg",
-      "Songsak-cat.jpg",
-      "Songsak-darkwater.jpg",
-      "Songsak-distantchurch.jpg",
-      "Songsak-fallleaves.jpg",
-      "Songsak-flowersandoranges.jpg",
-      "Songsak-fluffylandscape.jpg",
-      "Songsak-gardenpath.jpg",
-      "Songsak-goats.jpg",
-      "Songsak-ladybath.jpg",
-      "Songsak-landscapebridge.jpg",
       "Songsak-lilypads.jpg",
-      "Songsak-monetbridge.jpg",
-      "Songsak-motherandchild.jpg",
-      "Songsak-orangelandscape.jpg",
-      "Songsak-orangewinter.jpg",
-      "Songsak-overhangingtrees.jpg",
-      "Songsak-parkbridge.jpg",
-      "Songsak-pinesandred.jpg",
-      "Songsak-pinkrocks.jpg",
-      "Songsak-pinkwater.jpg",
-      "Songsak-purplepath.jpg",
-      "Songsak-purpletreeportrait.jpg",
-      "Songsak-river.jpg",
-      "Songsak-riverstones.jpg",
-      "Songsak-rockylandscape.jpg",
-      "Songsak-rosepath.jpg",
-      "Songsak-seagull.jpg",
-      "Songsak-smallflowers.jpg",
-      "Songsak-squaregarden.jpg",
-      "Songsak-squareroses.jpg",
-      "Songsak-squirrel.jpg",
-      "Songsak-sunflowers.jpg",
-      "Songsak-tealsnow.jpg",
-      "Songsak-twotrees.jpg",
-      "Songsak-venice.jpg",
-      "Songsak-village.jpg",
-      "Songsak-villagebridge.jpg",
-      "Songsak-violin.jpg",
-      "Songsak-winterlandscape.jpg",
+      "Songsak-cat.jpg",
       "Songsak-yellowbirches.jpg",
+      "Songsak-pinkwater.jpg",
+      "Songsak-villagebridge.jpg",
+      "Songsak-flowersandoranges.jpg",
+      "Songsak-bluemountains.jpg",
+      "Songsak-squirrel.jpg",
+      "Songsak-purplepath.jpg",
+      "Songsak-birdbath.jpg",
+      "Songsak-winterlandscape.jpg",
+      "Songsak-rosepath.jpg",
+      "Songsak-violin.jpg",
+      "Songsak-overhangingtrees.jpg",
+      "Songsak-pinkrocks.jpg",
+      "Songsak-goats.jpg",
+      "Songsak-monetbridge.jpg",
+      "Songsak-autumnleaves.jpg",
+      "Songsak-riverstones.jpg",
+      "Songsak-smallflowers.jpg",
+      "Songsak-orangelandscape.jpg",
+      "Songsak-seagull.jpg",
+      "Songsak-birchesorange.jpg",
+      "Songsak-ladybath.jpg",
+      "Songsak-tealsnow.jpg",
+      "Songsak-gardenpath.jpg",
+      "Songsak-darkwater.jpg",
+      "Songsak-sunflowers.jpg",
+      "Songsak-bridge.jpg",
+      "Songsak-fluffylandscape.jpg",
       "Songsak-yellowwinter.jpg",
+      "Songsak-motherandchild.jpg",
+      "Songsak-parkbridge.jpg",
+      "Songsak-birchesyellowpurple.jpg",
+      "Songsak-river.jpg",
+      "Songsak-squareroses.jpg",
+      "Songsak-distantchurch.jpg",
+      "Songsak-orangewinter.jpg",
+      "Songsak-village.jpg",
+      "Songsak-purpletreeportrait.jpg",
+      "Songsak-fallleaves.jpg",
+      "Songsak-rockylandscape.jpg",
+      "Songsak-bluereflections.jpg",
+      "Songsak-twotrees.jpg",
+      "Songsak-landscapebridge.jpg",
+      "Songsak-squaregarden.jpg",
+      "Songsak-pinesandred.jpg",
+      "Songsak-venice.jpg"
     ];
 
-    // Randomize the order
-    for (let i = paintings.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [paintings[i], paintings[j]] = [paintings[j], paintings[i]];
-    }
-
-    // Display paintings
+    // Build the grid in this fixed order
     const gallery = document.getElementById("gallery");
 
     paintings.forEach(filename => {
