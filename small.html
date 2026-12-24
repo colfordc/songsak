@@ -1,45 +1,105 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Songsak</title><link rel="stylesheet" href="style.css"></head><body>
-<header class="site-title"><img src="images/signature.png" alt=""></header>
-<a class="nav" href="index.html">Large Paintings</a>
-<main class="grid">
-<img src="images/Songsak-small-11.jpg" alt="">
-<img src="images/Songsak-small-12.jpg" alt="">
-<img src="images/Songsak-small-13.jpg" alt="">
-<img src="images/Songsak-small-14.jpg" alt="">
-<img src="images/Songsak-small-15.jpg" alt="">
-<img src="images/Songsak-small-16.jpg" alt="">
-<img src="images/Songsak-small-17.jpg" alt="">
-<img src="images/Songsak-small-18.jpg" alt="">
-<img src="images/Songsak-small-19.jpg" alt="">
-<img src="images/Songsak-small-20.jpg" alt="">
-<img src="images/Songsak-small-21.jpg" alt="">
-<img src="images/Songsak-small-22.jpg" alt="">
-<img src="images/Songsak-small-23.jpg" alt="">
-<img src="images/Songsak-small-24.jpg" alt="">
-<img src="images/Songsak-small-25.jpg" alt="">
-<img src="images/Songsak-small-26.jpg" alt="">
-<img src="images/Songsak-small-27.jpg" alt="">
-<img src="images/Songsak-small-28.jpg" alt="">
-<img src="images/Songsak-small-29.jpg" alt="">
-<img src="images/Songsak-small-30.jpg" alt="">
-<img src="images/Songsak-small-31.jpg" alt="">
-<img src="images/Songsak-small-32.jpg" alt="">
-<img src="images/Songsak-small-33.jpg" alt="">
-<img src="images/Songsak-small-34.jpg" alt="">
-<img src="images/Songsak-small-35.jpg" alt="">
-<img src="images/Songsak-small-36.jpg" alt="">
-<img src="images/Songsak-small-37.jpg" alt="">
-<img src="images/Songsak-small-38.jpg" alt="">
-<img src="images/Songsak-small-39.jpg" alt="">
-<img src="images/Songsak-small-40.jpg" alt="">
-<img src="images/Songsak-small-41.jpg" alt="">
-<img src="images/Songsak-small-42.jpg" alt="">
-<img src="images/Songsak-small-43.jpg" alt="">
-<img src="images/Songsak-small-44.jpg" alt="">
-<img src="images/Songsak-small-45.jpg" alt="">
-<img src="images/Songsak-small-46.jpg" alt="">
-<img src="images/Songsak-small-47.jpg" alt="">
-<img src="images/Songsak-small-48.jpg" alt="">
-</main>
-<div class="lightbox" id="lightbox"><img src="" alt=""></div>
-<script src="script.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Songsak — Small Paintings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Signature -->
+  <header class="site-title">
+    <img src="images/signature.png" alt="Songsak">
+  </header>
+
+  <!-- Navigation -->
+  <a class="nav" href="index.html">Large Paintings</a>
+
+  <!-- Small paintings grid -->
+  <div class="grid" id="gallery"></div>
+
+  <!-- Enlarged image viewer -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-arrow prev" aria-label="Previous painting">&#10094;</button>
+    <img src="" alt="Enlarged painting">
+    <button class="lightbox-arrow next" aria-label="Next painting">&#10095;</button>
+  </div>
+
+  <script>
+    // Replace these placeholders with your actual image filenames.
+    // Include the file extension (.jpg, .jpeg, .png, etc.).
+    const paintings = [
+      "Songsak-autumnleaves.jpg",
+      "Songsak-birchesorange.jpg",
+      "Songsak-birchesyellowpurple.jpg",
+      "Songsak-birdbath.jpg",
+      "Songsak-bluemountains.jpg",
+      "Songsak-bluereflections.jpg",
+      "Songsak-bridge.jpg",
+      "Songsak-cat.jpg",
+      "Songsak-darkwater.jpg",
+      "Songsak-distantchurch.jpg",
+      "Songsak-fallleaves.jpg",
+      "Songsak-flowersandoranges.jpg",
+      "Songsak-gardenpath.jpg",
+      "Songsak-goats.jpg",
+      "Songsak-ladybath.jpg",
+      "Songsak-landscapebridge.jpg",
+      "Songsak-lilypads.jpg",
+      "Songsak-monetbridge.jpg",
+      "Songsak-motherandchild.jpg",
+      "Songsak-orangelandscape.jpg",
+      "Songsak-orangewinter.jpg",
+      "Songsak-overhangingtrees.jpg",
+      "Songsak-parkbridge.jpg",
+      "Songsak-pinesandred.jpg",
+      "Songsak-pinkrocks.jpg",
+      "Songsak-pinkwater.jpg",
+      "Songsak-purplepath.jpg",
+      "Songsak-purpletreeportrait.jpg",
+      "Songsak-river.jpg",
+      "Songsak-riverstones.jpg",
+      "Songsak-rockylandscape.jpg",
+      "Songsak-rosepath.jpg",
+      "Songsak-seagull.jpg",
+      "Songsak-smallflowers.jpg",
+      "Songsak-squaregarden.jpg",
+      "Songsak-squareroses.jpg",
+      "Songsak-squirrel.jpg",
+      "Songsak-sunflowers.jpg",
+      "Songsak-tealsnow.jpg",
+      "Songsak-twotrees.jpg",
+      "Songsak-venice.jpg",
+      "Songsak-village.jpg",
+      "Songsak-villagebridge.jpg",
+      "Songsak-violin.jpg",
+      "Songsak-winterlandscape.jpg",
+      "Songsak-yellowbirches.jpg",
+      "Songsak-yellowwinter.jpg",
+    ];
+
+    // Shuffle the paintings randomly on every page load.
+    for (let i = paintings.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [paintings[i], paintings[j]] = [paintings[j], paintings[i]];
+    }
+
+    // Display the paintings in the shuffled order.
+    const gallery = document.getElementById("gallery");
+
+    paintings.forEach(filename => {
+      const img = document.createElement("img");
+      img.src = "images/" + filename;
+      img.alt = "Painting";
+      gallery.appendChild(img);
+    });
+  </script>
+
+  <!-- Lightbox navigation -->
+  <script src="script.js"></script>
+
+</body>
+</html>
